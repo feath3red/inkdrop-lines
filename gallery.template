@@ -1,29 +1,126 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inkdrop / SVG</title>
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Inkdrop Lines — каталог SVG-иконок</title>
+<meta name="description" content="Монохромные SVG-иконки Inkdrop и Lucide. Настраивай толщину, копируй код и скачивай SVG.">
 <style>
-*{box-sizing:border-box}body{margin:auto;max-width:1390px;padding:3vw;background:#f5f5f5;color:#171717;font:16px Arial,sans-serif}
-header,nav,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:2px solid;padding-bottom:16px}b{letter-spacing:-1px;font-size:23px}small,output{font: bold 12px monospace;letter-spacing:1px}
-h1{font-size:clamp(54px,11vw,155px);letter-spacing:-.085em;margin:0;line-height:1.13}section{display:flex;align-items:center;justify-content:space-between;margin:22px 0 30px}section img{width:10%;transform:rotate(12deg)}button,input, a{border:1px solid #d5d4cb;border-radius:30px;font:inherit;background:transparent;color:inherit;padding:11px 17px;cursor:pointer;text-decoration:none}input{background:white;cursor:text;min-width:0;width:38%}button.active,a{background:#171717;color:white}button:hover,a:hover{background:#e6e6e6;color:#171717}output{margin-left:auto}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:10px;margin:20px 0}main button{border:0;background:white;border-radius:20px;display:grid;justify-items:center;gap:15px;padding:24px 6px;overflow-wrap:anywhere;min-width:0;font:11px monospace}img{width:100%;display:block}main img{width:38px;transition:transform .28s}main button:hover img{transform:translateY(-5px) rotate(-6deg)}main .ui{padding:18%}dialog{border:none;border-radius:24px;width:min(94%,480px);padding:24px}dialog::backdrop{background:#151226aa}dialog img{width:35%;margin:auto}textarea{width:100%;height:100px;border:0;background:#f5f5f5;padding:10px;margin-bottom:12px}footer{justify-content:space-between}#exit{margin-left:auto} @media(max-width:600px){main{grid-template-columns:1fr 1fr}nav button{font-size:14px;padding:8px 11px}section img{width:13%}header small{display:none}input{width:55%}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
-<header><b>✳ inkdrop</b><small>OUTLINE / 24 PX</small><input type="search" value="" placeholder="Поиск по названию" aria-label="Поиск"></header>
-<section><h1>Inkdrop.</h1><img alt=""><img alt=""></section><label>Толщина линии <input type="range" min="1" max="3" step=".25" value="2"><strong>2</strong></label><nav style="margin-top:20px"><output></output></nav><main></main>
-<dialog><footer><b id="name"></b><button id="exit" aria-label="Закрыть">×</button></footer><img alt=""><textarea readonly aria-label="Код SVG"></textarea><footer><button id="copy">Копировать код</button><a>Скачать SVG ↓</a></footer></dialog>
+*{box-sizing:border-box}
+:root{--bg:#f8f8fc;--fg:#1a1926;--muted:#656478;--card:#fff;--line:#e6e5ef;--tint:#efedff;--violet:#6345dc;--size:34px;--weight:2;--curve:cubic-bezier(.2,.8,.2,1)}
+:root.dark{color-scheme:dark;--bg:#121219;--fg:#faf9ff;--muted:#afacc2;--card:#1b1b26;--line:#30303e;--tint:#312956;--violet:#b6a4ff}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;transition:background .3s,color .3s}
+.wrap{width:min(1280px,91%);margin:auto}header,nav,.row,.pill,.brand,.controls,.slider,.search,.actions,footer{display:flex;align-items:center;gap:12px}
+header,footer,.row{justify-content:space-between}header{height:84px}a,button,input{color:inherit;font:inherit}button,a{cursor:pointer;text-decoration:none;transition:color .22s,background .22s,transform .28s var(--curve),border-color .22s}button{border:0;background:none;padding:0}button:active,a:active{transform:scale(.96)}:focus-visible{outline:3px solid #977afc;outline-offset:3px}
+svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.brand{font-size:23px;font-weight:750;letter-spacing:-1.1px;gap:9px}.brand svg{width:36px;height:36px}
+.pill,.square{font-weight:600;font-size:14px;border:1px solid var(--line);border-radius:14px;background:var(--card);height:44px;justify-content:center;gap:8px;padding:0 16px}
+.square{display:grid;place-items:center;width:44px;padding:0}.pill:hover,.square:hover,.tab:hover{color:var(--violet);background:var(--tint)}.primary{background:var(--fg);color:var(--bg);border-color:transparent}.primary:hover{color:white;background:#6449df}
+.hero{isolation:isolate;position:relative;overflow:hidden;border-radius:32px;background:radial-gradient(ellipse at 86% 110%,#ffaee3,transparent 43%),radial-gradient(ellipse at 58% -15%,#a795ff,transparent 59%),linear-gradient(112deg,#5036cf,#7050ed 48%,#9272ff);color:#fff;padding:clamp(28px,4vw,62px);display:flex;align-items:center;min-height:274px}
+.hero:after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 170 170' xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h170v170H0z'/%3E%3C/svg%3E")}
+.hero h1{font-size:clamp(50px,6.6vw,96px);line-height:1;letter-spacing:-.075em;margin:19px 0 16px;font-weight:730}.hero p{margin:0;font-size:clamp(14px,1.3vw,19px);color:#f5efff;letter-spacing:-.25px}.tag{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff50;background:#ffffff16;padding:6px 12px;border-radius:30px;font:600 12px monospace;letter-spacing:.5px}.tag:before{content:'';width:7px;height:7px;background:#d6ff96;border-radius:100%;box-shadow:0 0 12px #cdffa2}
+.hero .art{position:absolute;right:1%;width:44%;height:100%;top:0;z-index:-1;overflow:visible;stroke-width:3}.float{animation:float 5s ease-in-out infinite;transform-origin:250px 142px}.twinkle{transform-origin:center;transform-box:fill-box;animation:twinkle 3s ease-in-out infinite}.orbit{animation:dash 40s linear infinite}.eyes{transform-origin:250px 138px;animation:blink 5s infinite}.art g{transition:translate .65s var(--curve)}
+@keyframes dash{to{stroke-dashoffset:-400}}@keyframes float{0%,100%{transform:translateY(5px) rotate(-8deg)}50%{transform:translateY(-8px) rotate(4deg)}}@keyframes twinkle{50%{transform:scale(.68) rotate(15deg);opacity:.62}}@keyframes blink{0%,44%,49%,100%{transform:scaleY(1)}46%{transform:scaleY(.09)}}
+.search{margin:26px 0 20px;border-radius:18px;border:1px solid var(--line);background:var(--card);padding:0 20px;height:64px;color:var(--muted);box-shadow:0 4px 14px #19133604;transition:.3s}
+.search:focus-within{border-color:var(--violet);box-shadow:0 0 0 4px var(--tint)}.search svg{width:24px;height:24px}.search input{padding:0;flex:1;min-width:0;background:none;border:0;outline:0;font-size:17px;color:var(--fg)}input::placeholder{color:var(--muted)}kbd{border:1px solid var(--line);border-radius:7px;background:var(--bg);padding:3px 9px}
+.controls{justify-content:space-between;flex-wrap:wrap;margin-bottom:22px}.tabs{display:flex;gap:5px}.tab{display:flex;align-items:center;gap:6px;border-radius:12px;padding:10px 14px;font-weight:550;color:var(--muted)}.tab[aria-pressed=true]{color:var(--violet);background:var(--tint)}.slider{font-size:13px;color:var(--muted);gap:8px}.slider output{font-variant-numeric:tabular-nums;color:var(--fg);min-width:38px;font-weight:600}.slider input{width:86px;accent-color:var(--violet);cursor:pointer}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:12px}
+.tile{position:relative;display:grid;place-content:center;justify-items:center;height:138px;gap:16px;border:1px solid var(--line);border-radius:19px;background:var(--card);min-width:0;animation:appear .43s var(--curve) backwards;animation-delay:var(--delay,0s);transition:transform .28s var(--curve),box-shadow .3s,border-color .3s,color .3s}
+.tile svg{width:var(--size);height:var(--size);stroke-width:var(--weight);transition:transform .45s cubic-bezier(.2,1.7,.45,1),width .2s,height .2s}.tile span{max-width:125px;padding:0 4px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px;color:var(--muted)}.tile:hover{transform:translateY(-4px);border-color:var(--violet);box-shadow:0 12px 25px #5139af14;color:var(--violet)}.tile:hover svg{transform:scale(1.16) rotate(-6deg)}.tile i{position:absolute;top:10px;right:11px;color:var(--violet);font-style:normal}.tile:active{transform:scale(.95)}
+@keyframes appear{from{opacity:0;transform:translateY(11px) scale(.96)}}
+#more{margin:26px auto}footer{margin:44px 0;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);flex-wrap:wrap}footer a:hover{color:var(--violet)}
+dialog{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:26px;padding:22px;width:min(470px,94%);box-shadow:0 28px 100px #13102440}dialog[open]{animation:appear .35s var(--curve)}dialog::backdrop{background:#12102766;backdrop-filter:blur(7px)}body:has(dialog[open]){overflow:hidden}dialog h2{margin:0;font-size:21px;letter-spacing:-.7px;overflow-wrap:anywhere}dialog small{color:var(--muted)}.demo{margin:18px 0;border-radius:18px;display:grid;place-items:center;height:clamp(120px,24vh,215px);background:radial-gradient(var(--line) 1px,transparent 1.5px) 50% 50%/15px 15px,var(--bg)}.demo svg{width:calc(var(--size)*2.8);height:calc(var(--size)*2.8);stroke-width:var(--weight)}.actions{margin:18px 0 12px}.actions>*{flex:1;padding:0 7px}.actions .square{flex:none}.source{font-size:13px;color:var(--violet)}textarea{width:100%;height:75px;border:1px solid var(--line);padding:9px;background:var(--bg);color:var(--muted);border-radius:12px;font:12px monospace;resize:none;margin:0 0 10px}#empty{text-align:center;padding:35px 0;color:var(--muted)}#reset{color:var(--violet);font-weight:bold}#fav[aria-pressed=true] svg{fill:var(--violet);color:var(--violet)}[hidden]{display:none!important}
+@media(max-width:850px){.hero{min-height:230px}.hero p{max-width:53%}.hero .art{right:-2%}.controls{gap:16px}.slider{flex:1;justify-content:space-between}.slider input{flex:1;min-width:30px}.settings{width:100%}}
+@media(max-width:600px){header{height:70px}nav{gap:6px}.brand{font-size:20px}.brand svg{width:30px}.pill,.square{height:40px;border-radius:12px}nav .pill{padding:0 10px;font-size:12px}nav .primary span,kbd{display:none}.square{width:40px}.hero{padding:22px;min-height:194px;border-radius:23px}.hero h1{font-size:clamp(38px,10.6vw,59px);max-width:54%;margin:12px 0;line-height:.96}.hero p{font-size:12px;max-width:60%}.hero .art{width:65%;right:-13%;top:-2%}.tag{font-size:10px;padding:4px 8px}.search{margin:16px 0 12px;height:54px;padding:0 14px;gap:9px}.search input{font-size:16px}.tab{padding:9px 8px;font-size:13px}.tabs{width:100%;justify-content:space-between;gap:0}.tab svg{width:15px}.settings{gap:8px}.slider{font-size:12px;gap:4px}.slider input{width:45px}.slider output{min-width:29px}#grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.tile{height:110px;border-radius:15px;gap:14px}.tile span{max-width:26vw;font-size:11px}.actions{gap:6px}.actions .pill{font-size:12px}dialog{padding:16px}.controls{margin-bottom:16px}.tile i{top:4px;right:7px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><div class="wrap">
+<header><a class="brand" href="#" aria-label="Inkdrop"><svg viewBox="0 0 36 36"><rect width="36" height="36" rx="12" fill="#6c4df1" stroke="none"/><path stroke="white" stroke-width="3" d="M8 24v-7a10 10 0 0 1 20 0v7q0 5-5 2l-5 2-5-2q-5 3-5-2ZM15 16v4m6-4v4"/></svg>Inkdrop</a>
+<nav><button class="square" id="theme" aria-label="Сменить тему"></button><a class="pill" data-link="/tree/main/skills/inkdrop-lines">AI Skill</a><a class="pill primary" data-link="" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M9 22v-4q0-2 1-2C4 16 2 12 4 7Q3 5 4 2l5 2q3-1 6 0l5-2q1 3 0 5c2 5 0 9-6 9q1 0 1 2v4M9 20c-5 1-4-3-7-3"/></svg><span>GitHub</span></a></nav></header>
+<section class="hero"><div><div class="tag" id="total">SVG</div><h1>Inkdrop Lines</h1><p>Две коллекции контурных иконок на сетке 24 × 24.</p></div>
+<svg class="art" viewBox="0 0 500 280" aria-hidden="true">
+<g transform="rotate(-18 250 140)" stroke-width="1.3"><ellipse cx="250" cy="140" rx="240" ry="101" opacity=".38"/><ellipse class="orbit" cx="250" cy="140" rx="275" ry="128" opacity=".64" stroke-dasharray="4 12"/><circle cx="10" cy="140" r="6" fill="white"/><circle cx="479" cy="110" r="8" fill="#d7fc92" stroke="none"/></g>
+<g id="parallax"><g class="float" stroke="#291f64" stroke-width="6">
+<path fill="#34216a" opacity=".17" stroke="none" d="M180 190V135a80 80 0 0 1 160 0v85q-1 29-34 9l-44 18-42-18q-40 24-40-8Z"/>
+<path d="M163 145v-14a87 87 0 0 1 174 0v14" stroke-width="17"/><path d="M163 145v-14a87 87 0 0 1 174 0v14" stroke="#d3ff83" stroke-width="7"/>
+<path fill="#fff" d="M177 204v-69a73 73 0 0 1 146 0v69q0 29-26 14l-11-6-28 15q-8 4-16 0l-28-15-11 6q-26 15-26-14Z"/>
+<path d="M183 192q0 20 21 9l10-6 36 18 36-18 17 9q14 6 14-13" stroke="#ebe6ff" stroke-width="6"/>
+<g fill="#ccfa79"><rect x="147" y="115" width="38" height="64" rx="16"/><rect x="315" y="115" width="38" height="64" rx="16"/></g>
+<path d="M159 132v26m182-26v26" stroke-width="5"/><path class="eyes" d="M229 128v18m42-18v18" stroke-width="13"/><path d="M240 160q10 10 20 0" stroke-width="5"/><path d="M208 155h9m67 0h9" stroke="#ff9ec4" stroke-width="7"/>
+</g></g>
+<g fill="#deff88" stroke="#291f64" stroke-width="3.6"><path class="twinkle" d="M113 53Q115 80 140 82Q115 84 113 111Q111 84 86 82Q111 80 113 53Z"/><path class="twinkle" style="animation-delay:-1s" d="M382 156Q384 188 414 191Q384 194 382 226Q380 194 350 191Q380 188 382 156Z"/></g>
+<g stroke-width="5"><path d="M86 200v-29l28-7v27M86 200a9 7 0 1 1-9-7h9m28-2a9 7 0 1 1-9-7h9M388 95V63q11 11 19 10M388 95a10 8 0 1 1-10-8h10"/><path class="twinkle" d="M439 128h17m-8-8v16M134 236h15m-7-8v16"/></g></svg></section>
+<label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" aria-label="Поиск иконок" placeholder="Поиск иконок на русском и английском" autocomplete="off"><kbd>/</kbd></label>
+<div class="controls"><div class="tabs"><button class="tab" data-group="all" aria-pressed="true">Все</button><button class="tab" data-group="inkdrop">Inkdrop</button><button class="tab" data-group="lucide">Lucide</button><button class="tab" data-group="fav"><svg viewBox="0 0 24 24"><path d="M12 21C9 18 2 14 2 8A5.5 5.5 0 0 1 12 5A5.5 5.5 0 0 1 22 8C22 14 15 18 12 21Z"/></svg>Избранное</button></div><div class="row settings"></div></div>
+<main id="grid"></main><div id="empty" hidden><p></p><button id="reset">Все иконки</button></div>
+<button class="pill" id="more">Показать ещё</button>
+<footer><span id="count" aria-live="polite"></span><a data-link="/blob/main/LICENSE-Lucide">Lucide и Feather · ISC / MIT ↗</a><a data-link="/archive/refs/heads/main.zip">Скачать репозиторий ↓</a></footer>
+</div>
+<dialog><div class="row"><div><small id="collection"></small><h2></h2></div><button class="square" id="close" aria-label="Закрыть">✕</button></div><div class="demo"></div><div class="settings row"></div><div class="actions"><button id="copy" class="pill primary">Копировать код</button><a id="download" class="pill">Скачать SVG</a><button class="square" id="fav" aria-label="В избранное"></button></div><textarea readonly aria-label="SVG"></textarea><a id="source" class="source" target="_blank" rel="noopener">Открыть файл на GitHub ↗</a></dialog>
 <script>
-const data=/*DATA*/,q=s=>document.querySelector(s),url=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s)
-document.querySelectorAll('section img').forEach((el,i)=>el.src=url(data[i?3:2][2]))
-const license=/*LICENSE*/
-let group='all',weight=2
-q('[type=range]').oninput=e=>{weight=e.target.value;q('strong').textContent=weight;render()}
-for(const [g,label] of Object.entries({all:'Все',inkdrop:'Inkdrop',lucide:'Lucide'})){
-let el=document.createElement('button');el.textContent=label;el.dataset.g=g;el.onclick=()=>{group=g;render()};q('nav').insertBefore(el,q('output'))}
+const data=/*DATA*/,license=/*LICENSE*/
+const q=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],root=document.documentElement,repo='https://github.com/feath3red/inkdrop-lines',modal=q('dialog'),grid=q('#grid'),search=q('#query')
+const get=k=>{try{return localStorage.getItem('inkdrop-'+k)}catch{}},save=(k,v)=>{try{localStorage.setItem('inkdrop-'+k,v)}catch{}}
+all('[data-link]').forEach(a=>a.href=repo+a.dataset.link)
+let fav=new Set(JSON.parse(get('fav')||'[]')),group='all',matches=[],shown=0,active,weight=2,size=34
+let items=data.map(([g,n,s])=>({g,n,s,path:'svg/'+g+'/'+n[0]+'/'+n+'.svg'}))
+function theme(dark){root.classList.toggle('dark',dark);q('#theme').innerHTML=items.find(i=>i.n===(dark?'sun':'moon')).s}
+theme(get('theme')==='dark')
+q('#theme').onclick=()=>{let d=!root.classList.contains('dark');theme(d);save('theme',d?'dark':'light')}
+q('.hero').onpointermove=e=>{let b=e.currentTarget.getBoundingClientRect();q('#parallax').style.translate=(e.clientX-b.left-b.width/2)*.027+'px '+(e.clientY-b.top-b.height/2)*.08+'px'}
+q('.hero').onpointerleave=()=>q('#parallax').style.translate='0px 0px'
+all('.settings').forEach(el=>{el.innerHTML='<label class="slider">Размер<input type="range" min="18" max="48" value="34" data-key="size"><output>34</output></label><label class="slider">Линия<input type="range" min="1" max="3" step=".25" value="2" data-key="weight"><output>2</output></label>'})
+all('[data-key]').forEach(el=>el.oninput=()=>{
+ let key=el.dataset.key;all('[data-key='+key+']').forEach(i=>i.nextElementSibling.textContent=i.value=el.value)
+ if(key==='size')size=+el.value;else weight=+el.value
+ root.style.setProperty('--'+key,el.value+(key==='size'?'px':''))
+ if(modal.open)update()
+})
+const dictionary={'кот':'cat','кошк':'cat','кролик':'bunny rabbit','заяц':'rabbit bunny','призрак':'ghost','лягуш':'frog','привиде':'ghost','наушник':'headphone headset','дом':'house home','серд':'heart','звезд':'star','поиск':'search','солн':'sun','лун':'moon','облак':'cloud','музык':'music','игр':'gamepad game','огон':'flame','плам':'flame','молн':'zap lightning','птиц':'bird','цвет':'flower palette','кофе':'coffee mug','папк':'folder','файл':'file','настрой':'settings sliders','меню':'menu','пользов':'user','профил':'user','стрел':'arrow','фото':'image camera','камер':'camera','почт':'mail','письм':'mail','замок':'lock','глаз':'eye','время':'clock','час':'clock','телеф':'phone','корзин':'cart trash basket','книг':'book','плюс':'plus','удал':'trash delete','скач':'download','облач':'cloud','собак':'dog','рыб':'fish','галоч':'check','уведом':'bell','щит':'shield','чат':'message','экран':'screen monitor','карт':'map card image','ссыл':'link','код':'code','микроф':'mic','карандаш':'pencil','календар':'calendar','подар':'gift','улыб':'smile','дерев':'tree','корон':'crown','крыл':'wing feather','планет':'planet orbit','машин':'car','круг':'circle','батар':'battery','звук':'volume sound','заклад':'bookmark','дожд':'rain','мыш':'mouse','компьют':'monitor laptop','ноут':'laptop','ключ':'key','ракета':'rocket','погод':'sun cloud rain','цветок':'flower'}
 function render(){
-document.querySelectorAll('nav button').forEach(el=>el.classList.toggle('active',el.dataset.g===group))
-const results=data.filter(([g,n])=>(group==='all'||group===g)&&(g+' '+n).includes(q('[type=search]').value.trim().toLowerCase()))
-q('output').textContent=results.length+' / '+data.length
-q('main').replaceChildren(...results.map(([g,n,s])=>{
-let el=document.createElement('button'), im=new Image();im.loading="lazy";s=s.replace('stroke-width="2"','stroke-width="'+weight+'"');im.src=url(s);im.alt='';im.className=g;el.append(im,n)
-el.onclick=()=>{q('#name').textContent=n;q('dialog img').src=im.src;if(g==='lucide')s+='\n<!--\n'+license+'\n-->';q('a').href=url(s);q('a').download=n+'.svg';q('textarea').value=s;q('#copy').textContent='Копировать код';q('dialog').showModal()};return el}))
-if(!results.length)q('main').textContent='Ничего не найдено. Попробуй cat или moon.'}
-q('[type=search]').oninput=render;q('#exit').onclick=()=>q('dialog').close()
-q('#copy').onclick=async()=>{let el=q('textarea');try{await navigator.clipboard.writeText(el.value)}catch{el.select();if(!document.execCommand('copy')){q('#copy').textContent='Скопируй выделенный код';return}}q('#copy').textContent='Скопировано ✓'}
+ let term=search.value.toLowerCase().replaceAll('ё','е').trim(),key=Object.keys(dictionary).find(k=>term.startsWith(k)),words=(key?dictionary[key]:term).split(' ')
+ matches=items.filter(i=>(group==='all'||group===i.g||group==='fav'&&fav.has(i.path))&&words.some(t=>i.n.includes(t)))
+ if(term)matches.sort((a,b)=>Number(words.includes(b.n))-Number(words.includes(a.n)))
+ q('#total').textContent=items.length.toLocaleString('ru-RU')+' SVG'
+ all('.tab').forEach(b=>b.setAttribute('aria-pressed',b.dataset.group===group))
+ grid.replaceChildren();shown=0;append()
+ q('#empty').hidden=!!matches.length;q('#empty p').textContent=group==='fav'&&!fav.size?'Открой иконку и нажми на сердце, чтобы сохранить её здесь.':'Иконок не найдено. Попробуй другое название.'
+}
+function append(){
+ let frag=document.createDocumentFragment()
+ matches.slice(shown,shown+96).forEach((i,j)=>{
+ let b=document.createElement('button');b.className='tile';b.title=i.n;b.style.setProperty('--delay',Math.min(j,18)*.012+'s')
+ let name=document.createElement('span');name.textContent=i.n
+ if(i.s)b.innerHTML=i.s;else{let im=new Image(size,size);im.src=i.path;im.alt='';im.loading='lazy';b.append(im)}
+ b.append(name);if(fav.has(i.path)){let mark=document.createElement('i');mark.textContent='♥';b.append(mark)}
+ b.onclick=()=>openIcon(i);frag.append(b);shown++})
+ grid.append(frag);q('#more').hidden=shown>=matches.length;q('#count').textContent='Показано '+shown+' из '+matches.length
+}
+q('#more').onclick=append
+all('.tab').forEach(b=>b.onclick=()=>{group=b.dataset.group;render()})
+search.oninput=render;q('#reset').onclick=()=>{group='all';search.value='';render()}
+document.onkeydown=e=>{if(e.key==='/'&&!modal.open&&document.activeElement!==search){e.preventDefault();search.focus()}}
+q('#fav').innerHTML=q('[data-group=fav] svg').outerHTML
+function update(){
+ let source=active.s||active.raw||'',s=source.replace(/stroke-width="[^"]+"/g,'stroke-width="'+weight+'"').replace('<svg ','<svg width="'+size+'" height="'+size+'" ')
+ if(active.g==='lucide'&&!active.raw)s+='\n<!--\n'+license+'\n-->'
+ if(active.s)q('.demo').innerHTML=active.s
+ else {let img=new Image();img.src='data:image/svg+xml,'+encodeURIComponent(s);q('.demo').replaceChildren(img)}
+ q('textarea').value=s;q('#download').href='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);q('#download').download=active.n+'.svg'
+ q('#fav').setAttribute('aria-pressed',fav.has(active.path));q('#copy').textContent='Копировать код'
+}
+async function openIcon(i){
+ active=i;q('h2').textContent=i.n;q('#collection').textContent=i.g.toUpperCase();q('#source').href=repo+'/blob/main/'+i.path
+ if(!i.s&&!i.raw){try{let r=await fetch(i.path);if(!r.ok)throw Error();i.raw=await r.text()}catch{window.open(q('#source').href,'_blank');return}}
+ if(active!==i)return;update();modal.showModal()
+}
+q('#close').onclick=()=>modal.close()
+modal.onclick=e=>{if(e.target===modal&& !modal.matches(':hover'))modal.close()}
+q('#fav').onclick=()=>{let id=active.path;if(fav.has(id))fav.delete(id);else fav.add(id);save('fav',JSON.stringify([...fav]));update()
+ if(group==='fav')render();else{let b=[...grid.children].find(el=>el.title===active.n);if(b){b.querySelector('i')?.remove();if(fav.has(id)){let m=document.createElement('i');m.textContent='♥';b.append(m)}}}}
+q('#copy').onclick=async()=>{let t=q('textarea');try{await navigator.clipboard.writeText(t.value)}catch{t.select();if(!document.execCommand('copy')){q('#copy').textContent='Выделено';return}}q('#copy').textContent='Скопировано ✓'}
 render()
-</script></html>
+if(location.protocol==='https:')fetch('catalog.json').then(r=>r.json()).then(list=>{
+ let paths=new Set(list.filter(Boolean).map(s=>s.slice(1)));if(!paths.size)return
+ let old=new Set(items.map(i=>i.path)),added=[...paths].filter(path=>!old.has(path)).map(path=>({path,n:path.split('/').pop().slice(0,-4),g:path.split('/')[1]}))
+ if(added.length||items.some(i=>!paths.has(i.path))){items=added.concat(items.filter(i=>paths.has(i.path)));render()}
+}).catch(()=>{})
+</script></body></html>

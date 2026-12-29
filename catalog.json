@@ -1,0 +1,4 @@
+---
+layout: null
+---
+[null{% for f in site.static_files %}{% assign prefix = f.path | slice: 0, 5 %}{% if prefix == '/svg/' and f.extname == '.svg' %},{{ f.path | jsonify }}{% endif %}{% endfor %}]

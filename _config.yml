@@ -1,0 +1,7 @@
+exclude:
+  - node_modules
+  - gallery.template
+  - build.cjs
+  - package.json
+  - originals.txt
+  - package-lock.json
