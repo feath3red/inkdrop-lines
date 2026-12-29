@@ -1,0 +1,4 @@
+interface:
+  display_name: "Inkdrop Lines"
+  short_description: "Draw rounded outline icons on a 24 px grid"
+  default_prompt: "Use $inkdrop-lines to draw a new monochrome outline icon in SVG."
